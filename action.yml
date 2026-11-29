@@ -24,6 +24,7 @@ runs:
         ANSWER_KEY: ${{ inputs.answer-key }}
         OBSERVED: ${{ inputs.observed }}
       run: |
-        report=$(mktemp "${RUNNER_TEMP}/document-scorecard.XXXXXX.json")
+        report_dir=$(mktemp -d "${RUNNER_TEMP}/document-scorecard.XXXXXX")
+        report="$report_dir/report.json"
         printf 'report=%s\n' "$report" >> "$GITHUB_OUTPUT"
         python3 "$GITHUB_ACTION_PATH/check.py" -- "$ANSWER_KEY" "$OBSERVED" > "$report"
