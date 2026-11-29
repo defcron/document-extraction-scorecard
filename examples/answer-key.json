@@ -1,0 +1,6 @@
+[
+  {"document_id":"invoice-a","vendor_id":"fixture-plumber","currency":"CAD","total_minor":8740},
+  {"document_id":"invoice-b","vendor_id":"fixture-carrier","currency":"USD","total_minor":14500},
+  {"document_id":"invoice-c","vendor_id":"fixture-office","currency":"CAD","total_minor":5999},
+  {"document_id":"invoice-d","vendor_id":"fixture-editor","currency":"EUR","total_minor":12000}
+]

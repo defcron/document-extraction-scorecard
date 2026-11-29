@@ -1,0 +1,29 @@
+name: 'Document Extraction Scorecard'
+description: 'Compare extracted document JSON with a synthetic answer key in CI'
+branding:
+  icon: check-square
+  color: purple
+inputs:
+  answer-key:
+    description: Path to expected document records
+    required: true
+  observed:
+    description: Path to observed document records
+    required: true
+outputs:
+  report:
+    description: Absolute path to the JSON report on the runner
+    value: ${{ steps.score.outputs.report }}
+runs:
+  using: composite
+  steps:
+    - name: Compare normalized records
+      id: score
+      shell: bash
+      env:
+        ANSWER_KEY: ${{ inputs.answer-key }}
+        OBSERVED: ${{ inputs.observed }}
+      run: |
+        report=$(mktemp "${RUNNER_TEMP}/document-scorecard.XXXXXX.json")
+        printf 'report=%s\n' "$report" >> "$GITHUB_OUTPUT"
+        python3 "$GITHUB_ACTION_PATH/check.py" -- "$ANSWER_KEY" "$OBSERVED" > "$report"

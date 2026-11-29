@@ -1,0 +1,7 @@
+[
+  {"document_id":"invoice-a","vendor_id":"fixture-electrician","currency":"CAD","total_minor":8740},
+  {"document_id":"invoice-b","vendor_id":"fixture-carrier","currency":"USD","total_minor":17500},
+  {"document_id":"invoice-c","vendor_id":"fixture-office","currency":"CAD","total_minor":5999},
+  {"document_id":"invoice-c","vendor_id":"fixture-office","currency":"CAD","total_minor":5999},
+  {"document_id":"invoice-x","vendor_id":"fixture-newsletter","currency":"EUR","total_minor":10000}
+]

@@ -1,0 +1,36 @@
+name: Test scorecard
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Verify the clean fixture passes
+        id: clean
+        uses: ./
+        with:
+          answer-key: examples/answer-key.json
+          observed: examples/answer-key.json
+      - name: Verify field and record regressions fail
+        id: changed
+        continue-on-error: true
+        uses: ./
+        with:
+          answer-key: examples/answer-key.json
+          observed: examples/observed.json
+      - name: Inspect both reports
+        shell: bash
+        env:
+          CLEAN: ${{ steps.clean.outputs.report }}
+          CHANGED: ${{ steps.changed.outputs.report }}
+          OUTCOME: ${{ steps.changed.outcome }}
+        run: |
+          test "$OUTCOME" = failure
+          jq -e '.field_correct_count.total_minor == 4 and .mismatches == []' "$CLEAN"
+          jq -e '.duplicates["invoice-c"] == 2 and .missing == ["invoice-d"] and (.mismatches | length) == 2' "$CHANGED"
